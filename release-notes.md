@@ -2,9 +2,17 @@
 
 ## 0.4.17
 
-The patch installer and the reconstructed fork move together from 0.4.15
-to 0.4.17 for the coordinated GRITIC suite update. The PhylogicNDT
-analysis code and the pinned upstream revision are unchanged.
+The patch installer and reconstructed fork move together from 0.4.15
+to 0.4.17 for the coordinated GRITIC suite update. The version bump leaves
+the pinned upstream revision and the latest 0.4.15 analysis code unchanged.
+
+## 0.4.13 through 0.4.15
+
+These releases synchronized the suite versions and updated the Python build
+metadata. A later 0.4.15 patch refresh improved floating-point summation in
+probability normalization, event rates and simulation weights. For exact
+reproduction, keep the installer commit or source archive alongside the
+version. See [build verification](docs/development.md#verify-a-source-archive).
 
 ## 0.4.12
 
