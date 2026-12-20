@@ -1,5 +1,10 @@
 # gritic-phylogicndt release notes
 
+## 0.4.18
+
+The installer and reconstructed fork now use version 0.4.18 alongside the
+rest of the GRITIC suite. The upstream revision and analysis code are unchanged.
+
 ## 0.4.17
 
 The patch installer and reconstructed fork move together from 0.4.15
