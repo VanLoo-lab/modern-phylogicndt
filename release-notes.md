@@ -1,5 +1,11 @@
 # gritic-phylogicndt release notes
 
+## 0.4.17
+
+The patch installer and the reconstructed fork move together from 0.4.15
+to 0.4.17 for the coordinated GRITIC suite update. The PhylogicNDT
+analysis code and the pinned upstream revision are unchanged.
+
 ## 0.4.12
 
 This release updates the package version from 0.4.10 to 0.4.12 solely to synchronize its version number with the rest of the GRITIC suite. There are no functional changes from 0.4.10.
