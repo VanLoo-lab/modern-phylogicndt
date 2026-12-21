@@ -1,12 +1,8 @@
 # gritic-phylogicndt
 
-This installer provides the GRITIC fork of [Broad’s PhylogicNDT](https://github.com/broadinstitute/PhylogicNDT). It can cluster mutations by cancer cell fraction and supply subclone estimates to [gritic-pipeline](https://github.com/VanLoo-lab/gritic-pipeline). Review the [licence and citation](#licence) before installing.
+This installer provides the GRITIC fork of [Broad’s PhylogicNDT](https://github.com/broadinstitute/PhylogicNDT) for standalone clustering of mutations by cancer cell fraction. Review the [licence and citation](#licence) before installing.
 
-## Using gritic-pipeline
-
-PyClone-VI is the pipeline’s default subclone caller. To use PhylogicNDT, install the [`phylogicndt` extra](https://github.com/VanLoo-lab/gritic-pipeline#install) in the environment used by the pipeline. That extra includes this package.
-
-Enable `[variants.infer-subclones.phylogicndt]` in `analysis.toml`. To use its estimates for gain timing, also select `subclones-phylogicndt` in the input map for `[workflow.infer-cna-timing]`. The [caller selection guide](https://github.com/VanLoo-lab/gritic-pipeline/blob/main/docs/advanced-operations.md#choose-which-callers-feed-timing) shows how to run both callers or change just one branch.
+[gritic-pipeline](https://github.com/VanLoo-lab/gritic-pipeline) 0.4.21 uses PyClone-VI as its sole subclone caller. Install this package separately to run PhylogicNDT.
 
 ## Install
 
@@ -39,7 +35,7 @@ The Python import is `gritic_phylogicndt`. The command `python -m gritic_phylogi
 
 This small synthetic example checks that clustering works. Use a new, writable directory. Save these two tab-separated files next to each other.
 
-**`input.tsv`** contains one row per SNV, with one-based positions, reference and alternate read counts, and local minor and major copy numbers. These are the columns the pipeline supplies to `calc_ccf`.
+**`input.tsv`** contains one row per SNV, with one-based positions, reference and alternate read counts, and local minor and major copy numbers for `calc_ccf`.
 
 ```text
 Chromosome	Start_position	Reference_Allele	Tumor_Seq_Allele2	t_ref_count	t_alt_count	local_cn_a1	local_cn_a2
@@ -65,7 +61,7 @@ gritic-phylogicndt Cluster -i CASE -sif input.sif \
     --maf_input_type calc_ccf --seed 1 --n_iter 100
 ```
 
-Open `CASE.cluster_ccfs.txt` for cluster-level cancer cell fractions and `CASE.mut_ccfs.txt` for mutation assignments. Six mutations and a short run are useful for checking file handling only. For an actual pipeline analysis, use the [pipeline’s caller settings](https://github.com/VanLoo-lab/gritic-pipeline/blob/main/docs/advanced-operations.md#phylogicndt). The pipeline sets its own cluster-count prior, filters inputs and prepares the GRITIC subclone table.
+Open `CASE.cluster_ccfs.txt` for cluster-level cancer cell fractions and `CASE.mut_ccfs.txt` for mutation assignments. Six mutations and a short run are useful for checking file handling only.
 
 ## Licence
 

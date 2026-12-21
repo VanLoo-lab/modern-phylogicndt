@@ -25,7 +25,7 @@ The variable controls only where the upstream source comes from. For a fully off
 | Git cannot find the pinned commit | Verify the absolute path and the `cat-file` command above. A shallow clone may lack the commit. |
 | SHA-256 mismatch | Check that the backend, reconstruction script and patch are all from the same installer revision. Obtain a clean copy if needed. Keep the verification enabled. |
 | Build dependency unavailable | Check the Python version and availability of Hatchling and `pyxdelta` in the build environment. |
-| Command works interactively but the pipeline cannot find it | Check the environment configured for pipeline jobs, then run `gritic-pipeline verify-setup` from the workspace. |
+| Command unavailable after installation | Activate the environment used for installation and run `python -m gritic_phylogicndt Cluster --help`. |
 
 ## Verify a source archive
 
