@@ -13,10 +13,10 @@ from pathlib import Path
 
 UPSTREAM_URL = "https://github.com/broadinstitute/PhylogicNDT.git"
 UPSTREAM_COMMIT = "e47fb0765d20892f4d19191cca0c407c21abd50b"
-TARGET_TREE = "ccf9faccfd9ffa0bc15650d374fd8a475e2c17d9"
+TARGET_TREE = "c12f7496711bc04d8f93adf55b6d0aee842a983b"
 UPSTREAM_SHA256 = "b3853eb84e880f14d079938f237dce3072e619fb4169d730b5b00d0f13476f5b"
-PATCH_SHA256 = "ede2131f16906b238cda626bf0b7e1863ebd753455b4113137dbbba7dcc7f2c9"
-TARGET_SHA256 = "eeb7f4c6346d7396d64b04caaf30ae1141eb08809f6a76e32e375bf71d886fff"
+PATCH_SHA256 = "e61c4bcf1ecca01cdffdf5ee4826004e58c8e0e9ff1db9cf544f63af8d6004c2"
+TARGET_SHA256 = "44e3567e497333f7b3d4323d17df2264a2cc649280b4f0cbc896fead4a7d4e10"
 PATCH_FILE = Path(__file__).resolve().with_name("phylogicndt.vcdiff")
 
 

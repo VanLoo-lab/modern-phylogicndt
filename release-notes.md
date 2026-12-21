@@ -1,5 +1,9 @@
 # gritic-phylogicndt release notes
 
+## 0.4.19
+
+The installer reconstructs the 0.4.19 fork for the coordinated GRITIC suite update. The pinned upstream revision and clustering code are unchanged.
+
 ## 0.4.18
 
 The installer and reconstructed fork now use version 0.4.18 alongside the
