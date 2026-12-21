@@ -29,7 +29,7 @@ The variable controls only where the upstream source comes from. For a fully off
 
 ## Verify a source archive
 
-Use the installer checkout with its existing virtual environment active. The `packaging-tests` group supplies the tools for building and testing the installer. The following commands build one candidate and test that exact file in a fresh temporary directory.
+Use the installer checkout with a Python 3.13 or newer environment active and a pip version supporting `--group`. The `packaging-tests` group supplies the tools for building and testing the installer. The following commands build one candidate in a fresh temporary directory and test that exact file.
 
 ```sh
 python -m pip install --group packaging-tests
