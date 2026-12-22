@@ -1,4 +1,8 @@
-# gritic-phylogicndt release notes
+# modern-phylogicndt release notes
+
+## Unreleased
+
+The installer and source repositories are now `modern-phylogicndt` and `modern-phylogicndt-fork`. Both install the same package. Update scripts to run `modern-phylogicndt`, use `modern_phylogicndt` for Python imports and set `MODERN_PHYLOGICNDT_UPSTREAM` for offline builds. Subcommands and analysis options are unchanged.
 
 ## 0.4.22
 
@@ -121,7 +125,7 @@ This release updates the package version from 0.1.4 to 0.4.5 solely to synchroni
 
 ## 0.1.0
 
-First release of the GRITIC fork, based on Broad PhylogicNDT `e47fb07`. It needs Python 3.13 or later and installs with pip or uv. Broad's licence covers the installed application. [Installation](README.md#install) · [Licensing](README.md#licence)
+First release of this fork, based on Broad PhylogicNDT `e47fb07`. It needs Python 3.13 or later and installs with pip or uv. Broad's licence covers the installed application. [Installation](README.md#install) · [Licensing](README.md#licence)
 
 ### Changed
 

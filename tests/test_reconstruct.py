@@ -51,9 +51,9 @@ def test_archive_isolates_repository_state(tmp_path, pinned_clone, monkeypatch, 
     monkeypatch.setenv("GIT_DEFAULT_HASH", "sha256")
 
     if local_override:
-        monkeypatch.setenv("GRITIC_PHYLOGICNDT_UPSTREAM", str(source))
+        monkeypatch.setenv("MODERN_PHYLOGICNDT_UPSTREAM", str(source))
     else:
-        monkeypatch.delenv("GRITIC_PHYLOGICNDT_UPSTREAM", raising=False)
+        monkeypatch.delenv("MODERN_PHYLOGICNDT_UPSTREAM", raising=False)
         # Only the caller's mirror can satisfy this fetch. Keep the test offline.
         url = "https://upstream.invalid/fixture.git"
         monkeypatch.setattr(reconstruct, "UPSTREAM_URL", url)
@@ -70,8 +70,8 @@ def test_archive_isolates_repository_state(tmp_path, pinned_clone, monkeypatch, 
 
 
 def test_relative_local_override_names_the_setting(tmp_path, monkeypatch):
-    monkeypatch.setenv("GRITIC_PHYLOGICNDT_UPSTREAM", "relative/upstream")
-    with pytest.raises(ValueError, match="GRITIC_PHYLOGICNDT_UPSTREAM must be an absolute path"):
+    monkeypatch.setenv("MODERN_PHYLOGICNDT_UPSTREAM", "relative/upstream")
+    with pytest.raises(ValueError, match="MODERN_PHYLOGICNDT_UPSTREAM must be an absolute path"):
         reconstruct._archive_upstream(tmp_path, tmp_path / "source.tar")
 
 
@@ -79,11 +79,11 @@ def test_relative_local_override_names_the_setting(tmp_path, monkeypatch):
 def test_upstream_failure_explains_local_mirror(tmp_path, monkeypatch, use_mirror):
     missing = tmp_path / "absent"
     if use_mirror:
-        monkeypatch.setenv("GRITIC_PHYLOGICNDT_UPSTREAM", str(missing))
+        monkeypatch.setenv("MODERN_PHYLOGICNDT_UPSTREAM", str(missing))
     else:
-        monkeypatch.delenv("GRITIC_PHYLOGICNDT_UPSTREAM", raising=False)
+        monkeypatch.delenv("MODERN_PHYLOGICNDT_UPSTREAM", raising=False)
         monkeypatch.setattr(reconstruct, "UPSTREAM_URL", missing.as_uri())
-    with pytest.raises(RuntimeError, match="Set GRITIC_PHYLOGICNDT_UPSTREAM") as exc:
+    with pytest.raises(RuntimeError, match="Set MODERN_PHYLOGICNDT_UPSTREAM") as exc:
         with reconstruct.reconstructed_source():
             pytest.fail("reconstruction unexpectedly succeeded")
     assert reconstruct.UPSTREAM_COMMIT in str(exc.value)

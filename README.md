@@ -1,6 +1,6 @@
-# gritic-phylogicndt
+# modern-phylogicndt
 
-This installer provides the GRITIC fork of [Broad’s PhylogicNDT](https://github.com/broadinstitute/PhylogicNDT) for standalone clustering of mutations by cancer cell fraction. Review the [licence and citation](#licence) before installing.
+Modern PhylogicNDT is a Python 3 fork of [Broad’s PhylogicNDT](https://github.com/broadinstitute/PhylogicNDT) for standalone clustering of mutations by cancer cell fraction. Review the [licence and citation](#licence) before installing.
 
 [gritic-pipeline](https://github.com/VanLoo-lab/gritic-pipeline) 0.4.22 uses PyClone-VI as its sole subclone caller. Install this package separately to run PhylogicNDT.
 
@@ -17,7 +17,7 @@ python -m pip install .
 Alternatively, install directly from GitHub.
 
 ```sh
-python -m pip install 'git+https://github.com/VanLoo-lab/gritic-phylogicndt.git'
+python -m pip install 'git+https://github.com/VanLoo-lab/modern-phylogicndt.git'
 ```
 
 With uv, replace `python -m pip install` with `uv pip install`. A source build fetches the pinned Broad revision and applies the bundled patch. See the [build guide](docs/development.md) for offline installation, verification failures and packaging tests.
@@ -27,11 +27,11 @@ With uv, replace `python -m pip install` with `uv pip install`. A source build f
 Run the commands in a writable working directory. Standalone analyses write results and `phylogicndt.log` there.
 
 ```sh
-gritic-phylogicndt --help
-gritic-phylogicndt Cluster --help
+modern-phylogicndt --help
+modern-phylogicndt Cluster --help
 ```
 
-The Python import is `gritic_phylogicndt`. The command `python -m gritic_phylogicndt Cluster --help` also works if the console script is outside your shell’s search path. See the [release notes](release-notes.md) for changes to input validation and clustering.
+The Python import is `modern_phylogicndt`. The command `python -m modern_phylogicndt Cluster --help` also works if the console script is outside your shell’s search path. See the [release notes](release-notes.md) for changes to input validation and clustering.
 
 ## Try a standalone clustering run
 
@@ -59,7 +59,7 @@ TUMOUR	input.tsv		0.8	0
 Run the caller from the directory containing both files.
 
 ```sh
-gritic-phylogicndt Cluster -i CASE -sif input.sif \
+modern-phylogicndt Cluster -i CASE -sif input.sif \
     --maf_input_type calc_ccf --seed 1 --n_iter 100
 ```
 
@@ -74,7 +74,7 @@ Use one `.sif` per patient. Add a row per specimen with a unique `sample_id`, a 
 
 Clustering requires at least two distinct eligible mutations after filtering and matching specimens. Identical rows count once. If duplicates disagree, check the input lines in the error. By default, a depth below 8 in any sample defers that mutation to post-clustering assignment.
 
-Add `-rb` to run tree inference after clustering. Inspect `CASE_build_tree_posteriors.tsv` for the sampled trees and `CASE_cell_population_abundances.tsv` for population estimates. Use `gritic-phylogicndt BuildTree --help` to work with existing clustering results.
+Add `-rb` to run tree inference after clustering. Inspect `CASE_build_tree_posteriors.tsv` for the sampled trees and `CASE_cell_population_abundances.tsv` for population estimates. Use `modern-phylogicndt BuildTree --help` to work with existing clustering results.
 
 ## Licence
 

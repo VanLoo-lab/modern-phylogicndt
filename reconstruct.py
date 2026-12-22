@@ -1,4 +1,4 @@
-"""Reconstruct the pinned GRITIC fork for the wheel build."""
+"""Reconstruct the pinned modern-phylogicndt-fork tree for the wheel build."""
 
 import hashlib
 import os
@@ -13,10 +13,10 @@ from pathlib import Path
 
 UPSTREAM_URL = "https://github.com/broadinstitute/PhylogicNDT.git"
 UPSTREAM_COMMIT = "e47fb0765d20892f4d19191cca0c407c21abd50b"
-TARGET_TREE = "f720c4bc63cd6057f0f51c1905c065f2f25aeb58"
+TARGET_TREE = "8ff4f02130e7ab51b1e9a0678b68d0d9b60b90ca"
 UPSTREAM_SHA256 = "b3853eb84e880f14d079938f237dce3072e619fb4169d730b5b00d0f13476f5b"
-PATCH_SHA256 = "4e505c0a40e2f7fac625c7de0090522ed259bb478598a1b346aeced2a1fa7e27"
-TARGET_SHA256 = "17e530e103804838ce381a6aab28afd4cca83c76d84bbe549c817e27537c3e1e"
+PATCH_SHA256 = "54fcdf6ba943a6b3c7148ba7e0d6bd01c4f15802ddb67091af34a01a642ec8e9"
+TARGET_SHA256 = "9546042406660b8c1fe98a0eddb41e8e0978229999444b50bd457f7c749629d0"
 PATCH_FILE = Path(__file__).resolve().with_name("phylogicndt.vcdiff")
 
 
@@ -28,9 +28,9 @@ def _verify(path: Path, expected: str) -> None:
 
 
 def _archive_upstream(work: Path, output: Path) -> None:
-    local = os.environ.get("GRITIC_PHYLOGICNDT_UPSTREAM")
+    local = os.environ.get("MODERN_PHYLOGICNDT_UPSTREAM")
     if local is not None and not Path(local).is_absolute():
-        raise ValueError("GRITIC_PHYLOGICNDT_UPSTREAM must be an absolute path to a Git clone")
+        raise ValueError("MODERN_PHYLOGICNDT_UPSTREAM must be an absolute path to a Git clone")
 
     # Build hooks can inherit the enclosing checkout's repository and object
     # paths. Leave the caller's transport configuration available to the fetch.
@@ -72,7 +72,7 @@ def _archive_upstream(work: Path, output: Path) -> None:
 def reconstructed_source() -> Iterator[Path]:
     """Yield the extracted source for TARGET_TREE, then remove the temporary tree."""
     _verify(PATCH_FILE, PATCH_SHA256)
-    with tempfile.TemporaryDirectory(prefix="gritic-phylogicndt-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="modern-phylogicndt-") as temporary:
         work = Path(temporary)
         source = work / "upstream.tar"
         target = work / "target.tar"
@@ -80,10 +80,10 @@ def reconstructed_source() -> Iterator[Path]:
             _archive_upstream(work, source)
             _verify(source, UPSTREAM_SHA256)
         except (OSError, ValueError, subprocess.CalledProcessError) as exc:
-            local = os.environ.get("GRITIC_PHYLOGICNDT_UPSTREAM")
+            local = os.environ.get("MODERN_PHYLOGICNDT_UPSTREAM")
             raise RuntimeError(
                 f"Could not obtain verified upstream commit {UPSTREAM_COMMIT}: {exc}. "
-                f"Set GRITIC_PHYLOGICNDT_UPSTREAM to the absolute path of a Git clone "
+                f"Set MODERN_PHYLOGICNDT_UPSTREAM to the absolute path of a Git clone "
                 f"containing this commit (currently {local!r})."
             ) from exc
         # pyxdelta reads XDELTA as command-line options. Isolate it from the caller's settings.

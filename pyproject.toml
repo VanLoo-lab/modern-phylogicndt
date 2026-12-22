@@ -7,10 +7,10 @@ build-backend = "patch_backend"
 backend-path = ["."]
 
 [project]
-name = "gritic-phylogicndt"
-import-names = ["gritic_phylogicndt"]
+name = "modern-phylogicndt"
+import-names = ["modern_phylogicndt"]
 version = "0.4.22"
-description = "GRITIC fork of PhylogicNDT for analysis of tumor heterogeneity and evolution"
+description = "Python 3 fork of PhylogicNDT for analysis of tumor heterogeneity and evolution"
 dynamic = ["license", "readme", "urls"]
 requires-python = ">=3.13"
 license-files = ["LICENSE"]
@@ -36,14 +36,14 @@ pythonpath = ["."]
 testpaths = ["tests"]
 
 [project.scripts]
-gritic-phylogicndt = "gritic_phylogicndt.cli:main"
+modern-phylogicndt = "modern_phylogicndt.cli:main"
 
 [tool.patch.sdist-metadata]
 license = "MIT"
 readme = "README.md"
 
 [tool.patch.sdist-metadata.urls]
-Repository = "https://github.com/VanLoo-lab/gritic-phylogicndt"
+Repository = "https://github.com/VanLoo-lab/modern-phylogicndt"
 Upstream = "https://github.com/broadinstitute/PhylogicNDT"
 
 [tool.hatch.build.targets.sdist]

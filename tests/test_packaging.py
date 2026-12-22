@@ -1,6 +1,7 @@
 """Regression checks for the files and metadata shipped by the patch backend."""
 
 import tarfile
+from configparser import ConfigParser
 from email.parser import Parser
 from pathlib import Path
 from zipfile import ZipFile
@@ -25,7 +26,7 @@ def patch_sdist(pytestconfig, tmp_path_factory):
 
 
 def test_sdist_does_not_need_upstream(tmp_path, monkeypatch, patch_sdist):
-    monkeypatch.setenv("GRITIC_PHYLOGICNDT_UPSTREAM", str(tmp_path / "absent"))
+    monkeypatch.setenv("MODERN_PHYLOGICNDT_UPSTREAM", str(tmp_path / "absent"))
     with tarfile.open(patch_sdist) as archive:
         root = patch_sdist.name.removesuffix(".tar.gz")
         files = {
@@ -40,6 +41,8 @@ def test_sdist_does_not_need_upstream(tmp_path, monkeypatch, patch_sdist):
         pkg_info_bytes = archive.extractfile(files["PKG-INFO"]).read()
         Metadata.from_email(pkg_info_bytes, validate=True)
         metadata = Parser().parsestr(pkg_info_bytes.decode("utf-8"))
+        assert metadata["Name"] == "modern-phylogicndt"
+        assert metadata.get_all("Import-Name") == ["modern_phylogicndt"]
         assert metadata["License-Expression"] == "MIT"
         assert metadata.get_all("License-File") == ["LICENSE"]
         assert {
@@ -51,7 +54,7 @@ def test_sdist_does_not_need_upstream(tmp_path, monkeypatch, patch_sdist):
         } == {field.lower() for field in metadata.get_all("Dynamic", [])}
         assert metadata.get_payload() == (PROJECT / "README.md").read_text(encoding="utf-8")
         urls = metadata.get_all("Project-URL", [])
-        assert "Repository, https://github.com/VanLoo-lab/gritic-phylogicndt" in urls
+        assert "Repository, https://github.com/VanLoo-lab/modern-phylogicndt" in urls
         license_text = archive.extractfile(files["LICENSE"]).read()
         assert license_text == (PROJECT / "LICENSE").read_bytes()
         assert b"Permission is hereby granted" in license_text
@@ -71,12 +74,18 @@ def test_wheel_matches_verified_source(tmp_path, patch_sdist):
     info = Path(builder.metadata_path(tmp_path))
     wheel = builder.build("wheel", tmp_path, metadata_directory=str(info))
     with ZipFile(wheel) as archive, reconstructed_source() as source:
-        package = source / "gritic_phylogicndt"
+        package = source / "modern_phylogicndt"
+        assert (package / "cli.py").is_file()
         expected = {p.relative_to(source).as_posix(): p for p in package.rglob("*") if p.is_file()}
-        installed = {name for name in archive.namelist() if name.startswith("gritic_phylogicndt/")}
+        installed = {name for name in archive.namelist() if name.startswith("modern_phylogicndt/")}
         assert installed == expected.keys()
         for name, path in expected.items():
             assert archive.read(name) == path.read_bytes(), name
+        entry_points = ConfigParser()
+        entry_points.read_string(archive.read(f"{info.name}/entry_points.txt").decode("utf-8"))
+        assert dict(entry_points["console_scripts"]) == {
+            "modern-phylogicndt": "modern_phylogicndt.cli:main",
+        }
         assert archive.read(f"{info.name}/licenses/LICENSE") == (source / "LICENSE").read_bytes()
         metadata_bytes = archive.read(f"{info.name}/METADATA")
         assert metadata_bytes == (info / "METADATA").read_bytes()

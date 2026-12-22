@@ -13,8 +13,8 @@ Building the **wheel** requires Git and the upstream commit pinned in [`reconstr
 Use a local Git clone, ordinary or bare, containing commit `e47fb0765d20892f4d19191cca0c407c21abd50b`. A directory of extracted files lacks the Git objects needed to recreate the archive. From the installer checkout, replace the example path with an absolute path to the clone.
 
 ```sh
-export GRITIC_PHYLOGICNDT_UPSTREAM=/absolute/path/to/PhylogicNDT
-git -C "$GRITIC_PHYLOGICNDT_UPSTREAM" cat-file -e 'e47fb0765d20892f4d19191cca0c407c21abd50b^{commit}'
+export MODERN_PHYLOGICNDT_UPSTREAM=/absolute/path/to/PhylogicNDT
+git -C "$MODERN_PHYLOGICNDT_UPSTREAM" cat-file -e 'e47fb0765d20892f4d19191cca0c407c21abd50b^{commit}'
 python -m pip install .
 ```
 
@@ -25,7 +25,7 @@ The variable controls only where the upstream source comes from. For a fully off
 | Git cannot find the pinned commit | Verify the absolute path and the `cat-file` command above. A shallow clone may lack the commit. |
 | SHA-256 mismatch | Check that the backend, reconstruction script and patch are all from the same installer revision. Obtain a clean copy if needed. Keep the verification enabled. |
 | Build dependency unavailable | Check the Python version and availability of Hatchling and `pyxdelta` in the build environment. |
-| Command unavailable after installation | Activate the environment used for installation and run `python -m gritic_phylogicndt Cluster --help`. |
+| Command unavailable after installation | Activate the environment used for installation and run `python -m modern_phylogicndt Cluster --help`. |
 
 ## Verify a source archive
 
