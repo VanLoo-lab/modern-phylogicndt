@@ -2,7 +2,7 @@
 
 This installer provides the GRITIC fork of [Broad’s PhylogicNDT](https://github.com/broadinstitute/PhylogicNDT) for standalone clustering of mutations by cancer cell fraction. Review the [licence and citation](#licence) before installing.
 
-[gritic-pipeline](https://github.com/VanLoo-lab/gritic-pipeline) 0.4.21 uses PyClone-VI as its sole subclone caller. Install this package separately to run PhylogicNDT.
+[gritic-pipeline](https://github.com/VanLoo-lab/gritic-pipeline) 0.4.22 uses PyClone-VI as its sole subclone caller. Install this package separately to run PhylogicNDT.
 
 [Install](#install) · [Try a run](#try-a-standalone-clustering-run) · [Use your own samples](#use-your-own-samples) · [Build offline](docs/development.md#install-without-fetching-upstream)
 

@@ -1,5 +1,9 @@
 # gritic-phylogicndt release notes
 
+## 0.4.22
+
+The installer reconstructs the 0.4.22 fork. This update changes only the package version in the fork. The upstream revision and clustering code are unchanged.
+
 ## 0.4.21
 
 The installer reconstructs the 0.4.21 fork. The upstream revision and clustering code are unchanged. PhylogicNDT remains available for standalone analyses. GRITIC Pipeline 0.4.21 uses PyClone-VI as its sole subclone caller.
