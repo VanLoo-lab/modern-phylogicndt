@@ -10,7 +10,7 @@ The installer reconstructs the 0.4.22 fork. This update changes only the package
 
 ## 0.4.21
 
-The installer reconstructs the 0.4.21 fork. The upstream revision and clustering code are unchanged. PhylogicNDT remains available for standalone analyses. GRITIC Pipeline 0.4.21 uses PyClone-VI as its sole subclone caller.
+The installer reconstructs the 0.4.21 fork. The upstream revision and clustering code are unchanged.
 
 ## 0.4.20
 
@@ -18,50 +18,48 @@ The installer and reconstructed fork now use version 0.4.20. The pinned upstream
 
 ## 0.4.19
 
-The installer reconstructs the 0.4.19 fork for the coordinated GRITIC suite update. The pinned upstream revision and clustering code are unchanged.
+The installer reconstructs the 0.4.19 fork. The pinned upstream revision and clustering code are unchanged.
 
 ## 0.4.18
 
-The installer and reconstructed fork now use version 0.4.18 alongside the
-rest of the GRITIC suite. The upstream revision and analysis code are unchanged.
+The installer and reconstructed fork now use version 0.4.18. The upstream revision and analysis code are unchanged.
 
 ## 0.4.17
 
-The patch installer and reconstructed fork move together from 0.4.15
-to 0.4.17 for the coordinated GRITIC suite update. The version bump leaves
-the pinned upstream revision and the latest 0.4.15 analysis code unchanged.
+The patch installer and reconstructed fork move from 0.4.15 to 0.4.17.
+The pinned upstream revision and the latest 0.4.15 analysis code are unchanged.
 
 ## 0.4.13 through 0.4.15
 
-These releases synchronized the suite versions and updated the Python build
-metadata. A later 0.4.15 patch refresh improved floating-point summation in
+These releases updated the Python build metadata.
+A later 0.4.15 patch refresh improved floating-point summation in
 probability normalization, event rates and simulation weights. For exact
 reproduction, keep the installer commit or source archive alongside the
 version. See [build verification](docs/development.md#verify-a-source-archive).
 
 ## 0.4.12
 
-This release updates the package version from 0.4.10 to 0.4.12 solely to synchronize its version number with the rest of the GRITIC suite. There are no functional changes from 0.4.10.
+Only the package version changed from 0.4.10 to 0.4.12.
 
 ## 0.4.10
 
-This release updates the package version from 0.4.8 to 0.4.10 solely to synchronize its version number with the rest of the GRITIC suite. There are no functional changes from 0.4.8.
+Only the package version changed from 0.4.8 to 0.4.10.
 
 ## 0.4.8
 
-This release updates the package version from 0.4.7 to 0.4.8 solely to synchronize its version number with the rest of the GRITIC suite. There are no functional changes from 0.4.7.
+Only the package version changed from 0.4.7 to 0.4.8.
 
 ## 0.4.7
 
-This release updates the package version from 0.4.6 to 0.4.7 solely to synchronize its version number with the rest of the GRITIC suite. There are no functional changes from 0.4.6.
+Only the package version changed from 0.4.6 to 0.4.7.
 
 ## 0.4.6
 
-This release updates the package version from 0.4.5 to 0.4.6 solely to synchronize its version number with the rest of the GRITIC suite. There are no functional changes from 0.4.5.
+Only the package version changed from 0.4.5 to 0.4.6.
 
 ## 0.4.5
 
-This release updates the package version from 0.1.4 to 0.4.5 solely to synchronize its version number with the rest of the GRITIC suite. There are no functional changes from 0.1.4.
+Only the package version changed from 0.1.4 to 0.4.5.
 
 ## 0.1.4
 

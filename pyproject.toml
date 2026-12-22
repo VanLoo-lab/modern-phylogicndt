@@ -1,7 +1,6 @@
 [build-system]
-# Hatchling 1.32+ matches the rest of the suite; patch_backend injects the
-# Dynamic headers into PKG-INFO after building the source archive so the sdist
-# can advertise patch-specific license, README, and URL metadata.
+# patch_backend adds Dynamic headers to PKG-INFO after building the source
+# archive so the sdist can advertise patch-specific license, README and URLs.
 requires = ["hatchling>=1.32"]
 build-backend = "patch_backend"
 backend-path = ["."]
