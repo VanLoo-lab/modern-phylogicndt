@@ -1,5 +1,9 @@
 # modern-phylogicndt release notes
 
+## 0.4.25
+
+The installer reconstructs the 0.4.25 fork for the internal GRITIC Suite release. The upstream revision and analysis code are unchanged.
+
 ## 0.4.24
 
 The installer reconstructs the 0.4.24 fork. Run `modern-phylogicndt --version` to print the installed package version.
