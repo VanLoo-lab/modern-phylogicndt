@@ -1,6 +1,12 @@
 # modern-phylogicndt release notes
 
-## Unreleased
+## 0.4.24
+
+The installer reconstructs the 0.4.24 fork. Run `modern-phylogicndt --version` to print the installed package version.
+
+## 0.4.23
+
+The installer reconstructs the 0.4.23 fork for the internal GRITIC Suite release.
 
 The installer and source repositories are now `modern-phylogicndt` and `modern-phylogicndt-fork`. Both install the same package. Update scripts to run `modern-phylogicndt`, use `modern_phylogicndt` for Python imports and set `MODERN_PHYLOGICNDT_UPSTREAM` for offline builds. Subcommands and analysis options are unchanged.
 

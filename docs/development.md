@@ -2,6 +2,10 @@
 
 [Installation](../README.md#install) · [Release notes](../release-notes.md) · [Licence](../README.md#licence)
 
+## Release numbering
+
+Reserve `0.5.0` for the first external GRITIC Suite release. For each internal change, increment the `0.4.x` patch version by `0.0.1` (for example, `0.4.23` to `0.4.24`).
+
 ## How a source build works
 
 The [build backend](../patch_backend.py) creates a source distribution containing the installer, its metadata and a binary patch. Building that archive does not require access to Broad’s repository.

@@ -25,6 +25,7 @@ With uv, replace `python -m pip install` with `uv pip install`. A source build f
 Run the commands in a writable working directory. Standalone analyses write results and `phylogicndt.log` there.
 
 ```sh
+modern-phylogicndt --version
 modern-phylogicndt --help
 modern-phylogicndt Cluster --help
 ```
