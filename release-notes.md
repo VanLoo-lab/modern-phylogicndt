@@ -1,5 +1,9 @@
 # modern-phylogicndt release notes
 
+## 0.4.26
+
+The installer rebuilds the matching 0.4.26 fork for the internal GRITIC Suite release. The upstream commit and clustering methods are unchanged.
+
 ## 0.4.25
 
 The installer reconstructs the 0.4.25 fork for the internal GRITIC Suite release. The upstream revision and analysis code are unchanged.
