@@ -8,7 +8,7 @@ backend-path = ["."]
 [project]
 name = "modern-phylogicndt"
 import-names = ["modern_phylogicndt"]
-version = "0.4.26"
+version = "0.4.27"
 description = "Python 3 fork of PhylogicNDT for analysis of tumor heterogeneity and evolution"
 dynamic = ["license", "readme", "urls"]
 requires-python = ">=3.13"

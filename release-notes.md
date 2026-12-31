@@ -1,5 +1,11 @@
 # modern-phylogicndt release notes
 
+## 0.4.27
+
+Clustering, tree and timing reports now embed the viewer and its styles in the HTML file. The bundled examples also work offline. Regenerate older reports before opening them online if you want to avoid requests to third-party servers.
+
+`--no_html` now suppresses the report and its pie plots for `Cluster`, including runs with `-rb`. The same option is available on `BuildTree` and `CellPopulation`. Analysis tables are unchanged.
+
 ## 0.4.26
 
 The installer rebuilds the matching 0.4.26 fork for the internal GRITIC Suite release. The upstream commit and clustering methods are unchanged.

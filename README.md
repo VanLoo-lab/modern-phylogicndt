@@ -64,6 +64,8 @@ modern-phylogicndt Cluster -i CASE -sif input.sif \
 
 Open `CASE.phylogic_report.html` in a browser. In `CASE.cluster_ccfs.txt`, inspect `postDP_ccf_mean` and the lower and upper interval bounds for each cluster. Use `Cluster_Assignment` in `CASE.mut_ccfs.txt` to find the mutations assigned to it. Six mutations and a short run are useful for checking file handling only.
 
+The interactive report works offline as a single HTML file. It includes sample and mutation data, so treat it as patient data when sharing it. Pass `--no_html` to `Cluster` (including `Cluster -rb`), `BuildTree` or `CellPopulation` to skip the report and its pie plots. The analysis tables are still written. Existing reports are left untouched.
+
 ## Use your own samples
 
 Use one `.sif` per patient. Add a row per specimen with a unique `sample_id`, a path to its mutation table, the optional segment path, purity and timepoint. Resolve relative paths from the directory where you run the command. Choose the input mode according to the mutation tables.
